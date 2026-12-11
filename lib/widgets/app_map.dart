@@ -17,7 +17,7 @@ Widget osmTiles() => TileLayer(
 
 /// Atribusi wajib OpenStreetMap.
 Widget osmAttribution() => const RichAttributionWidget(
-      attributions: const [TextSourceAttribution('OpenStreetMap contributors')],
+      attributions: [TextSourceAttribution('OpenStreetMap contributors')],
     );
 
 /// Pin merah penanda titik laporan (ujung bawah pin = titik koordinat).

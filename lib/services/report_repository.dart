@@ -154,8 +154,9 @@ class LocalReportRepository implements ReportRepository {
     final all = await load();
     final out = <NearbyPoint>[];
     for (final r in all) {
-      if (r.status == ReportStatus.done || r.status == ReportStatus.rejected)
+      if (r.status == ReportStatus.done || r.status == ReportStatus.rejected) {
         continue;
+      }
       final d = distanceMeters(lat, lng, r.lat, r.lng);
       if (d <= meters) {
         out.add(NearbyPoint(

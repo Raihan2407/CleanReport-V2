@@ -248,8 +248,9 @@ class CloudReportRepository implements ReportRepository {
     for (final d in snap.docs) {
       final m = d.data();
       final status = statusFromName(m['status'] as String?);
-      if (status == ReportStatus.done || status == ReportStatus.rejected)
+      if (status == ReportStatus.done || status == ReportStatus.rejected) {
         continue;
+      }
       final plat = (m['lat'] as num?)?.toDouble() ?? 0;
       final plng = (m['lng'] as num?)?.toDouble() ?? 0;
       final dist = distanceMeters(lat, lng, plat, plng);
